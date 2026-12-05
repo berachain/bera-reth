@@ -117,6 +117,8 @@ ignore = [
   "RUSTSEC-2026-0387",
   # https://rustsec.org/advisories/RUSTSEC-2026-0173 proc-macro-error2 is unmaintained, no safe upgrade available; transitive dep via alloy-sol-macro
   "RUSTSEC-2026-0173",
+  # https://rustsec.org/advisories/RUSTSEC-2026-0620 curve25519-dalek AVX-512 bug, only affects nightly builds; transitive dep via ed25519-dalek, no ^4 fix
+  "RUSTSEC-2026-0620",
 ]
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
 # If this is false, then it uses a built-in git library.
