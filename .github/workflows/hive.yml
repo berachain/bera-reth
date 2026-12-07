@@ -4,9 +4,6 @@ name: hive
 
 on:
   workflow_dispatch:
-  schedule:
-    # Run at 1:00 AM UTC every day (same time as nightly builds)
-    - cron: "0 1 * * *"
 
 env:
   CARGO_TERM_COLOR: always
