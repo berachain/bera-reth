@@ -1,0 +1,22 @@
+name: Docker Main
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# A newer push to main cancels the build of an older one, so the tag always ends on the latest commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker-main:
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker-build.yml
+    with:
+      tags: nightly
+      profile: maxperf

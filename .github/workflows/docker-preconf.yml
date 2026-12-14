@@ -1,12 +1,10 @@
-name: Docker Nightly Preconf
+name: Docker Preconf
 
 on:
-  schedule:
-    - cron: "0 1 * * *"
   workflow_dispatch:
 
 jobs:
-  docker-nightly-preconf:
+  docker-preconf:
     permissions:
       contents: read
       packages: write

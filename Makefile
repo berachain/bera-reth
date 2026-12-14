@@ -56,10 +56,6 @@ docker-build-debug: ## Fast debug build using Docker multistage (no cross-compil
 docker-build-push-nightly: ## Build and push cross-arch Docker image tagged with nightly.
 	$(call docker_build_push,nightly,nightly)
 
-.PHONY: docker-build-push-nightly-profiling
-docker-build-push-nightly-profiling: ## Build and push cross-arch Docker image with profiling profile tagged with nightly-profiling.
-	$(call docker_build_push,nightly-profiling,nightly-profiling)
-
 .PHONY: docker-build-push-nightly-preconf
 docker-build-push-nightly-preconf: ## Build and push a cross-arch Docker image for the latest `preconf-dev` commit, tagged as `preconf-nightly`.
 	$(call docker_build_push,preconf-nightly,preconf-nightly)
