@@ -35,42 +35,42 @@ metrics = "0.24.3"
 modular-bitfield = "0.13.1"
 # reth v2.x default features add `jit` (revmc, requires system LLVM) and `gmp`;
 # opt out and keep the v1.11.4-equivalent feature set.
-reth = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1", default-features = false, features = ["otlp", "otlp-logs", "js-tracer", "keccak-cache-global", "asm-keccak", "min-debug-logs"] }
-reth-basic-payload-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-cli-commands = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-cli-util = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
+reth = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a", default-features = false, features = ["otlp", "otlp-logs", "js-tracer", "keccak-cache-global", "asm-keccak", "min-debug-logs"] }
+reth-basic-payload-builder = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-chainspec = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-cli = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-cli-commands = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-cli-util = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
 reth-codecs = "0.8.2"
-reth-consensus-common = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-db = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-db-api = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-engine-local = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-engine-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-ethereum-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-ethereum-engine-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-ethereum-payload-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-ethereum-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-evm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-evm-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-network-peers = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-node-api = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-node-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-node-core = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-node-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-payload-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-payload-validator = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
+reth-consensus-common = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-db = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-db-api = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-engine-local = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-engine-primitives = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-errors = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-ethereum-cli = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-ethereum-engine-primitives = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-ethereum-payload-builder = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-ethereum-primitives = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-evm = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-evm-ethereum = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-network-peers = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-node-api = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-node-builder = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-node-core = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-node-ethereum = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-payload-primitives = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-payload-validator = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
 reth-primitives-traits = "0.8.2"
-reth-revm = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1", default-features = false, features = ["portable"] }
-reth-rpc = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-rpc-convert = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-rpc-engine-api = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-rpc-eth-api = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-rpc-eth-types = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-storage-api = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-transaction-pool = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-trie-common = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
+reth-revm = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a", default-features = false, features = ["portable"] }
+reth-rpc = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-rpc-convert = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-rpc-engine-api = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-rpc-eth-api = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-rpc-eth-types = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-storage-api = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-transaction-pool = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-trie-common = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
 serde = { version = "1.0", features = ["derive"], default-features = false }
 serde_json = "1.0"
 thiserror = "2.0"
@@ -82,13 +82,12 @@ alloy-provider = "2.5.0"
 alloy-rpc-client = "2.5.0"
 alloy-rpc-types-trace = "2.5.0"
 eyre = "0.6.12"
-reth-e2e-test-utils = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-rpc-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
-reth-transaction-pool = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1", features = ["test-utils"] }
-reth-trie-common = { git = "https://github.com/paradigmxyz/reth", tag = "v2.8.1" }
+reth-e2e-test-utils = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-rpc-builder = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
+reth-transaction-pool = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a", features = ["test-utils"] }
+reth-trie-common = { git = "https://github.com/berachain/reth", rev = "6e87b882a52e260dc86e1cc1bbf8aafa9ceade8a" }
 revm-inspectors = "0.44.3"
 tempfile = "3"
-test-fuzz = "7"
 
 [build-dependencies]
 vergen = { version = "10.0.1", features = ["build", "cargo", "emit_and_set"] }
@@ -126,7 +125,7 @@ lto = "thin"
 [package.metadata.cargo-machete]
 ignored = ["modular-bitfield", "reth-revm"]
 
-# [patch."https://github.com/paradigmxyz/reth"]
+# [patch."https://github.com/berachain/reth"]
 # reth = { path = "../reth/bin/reth" }
 # reth-rpc = { path = "../reth/crates/rpc/rpc" }
 # reth-basic-payload-builder = { path = "../reth/crates/payload/basic" }

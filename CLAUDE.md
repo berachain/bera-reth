@@ -4,10 +4,10 @@ Bera-Reth is a high-performance Rust execution client for Berachain, built on th
 
 ## Project Overview
 
-**What**: Rust execution client for Berachain using Reth SDK (git tag `v2.8.1` across all reth-* deps; reth node crates are not on crates.io)  
-**Status**: Production (runs Berachain mainnet)  
-**Toolchain**: MSRV 1.95, edition 2024; `make pr` uses nightly for fmt/clippy  
-**Architecture**: Standard Ethereum execution with Berachain-specific chain configuration  
+**What**: Rust execution client for Berachain using Reth SDK (`berachain/reth` branch `bera-v2.8.x`, upstream `v2.8.1` plus the trie seek fix, pinned by rev across all reth-* deps; reth node crates are not on crates.io)
+**Status**: Production (runs Berachain mainnet)
+**Toolchain**: MSRV 1.95, edition 2024; `make pr` uses nightly for fmt/clippy
+**Architecture**: Standard Ethereum execution with Berachain-specific chain configuration
 **Key Differences**: Berachain fork ladder (Prague1–4, Osaka1), PoL system transaction (type 0x7E), custom header with `prevProposerPubkey`, 1 gwei minimum base fee from genesis
 
 ## Core Architecture
