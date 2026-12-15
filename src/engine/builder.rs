@@ -12,7 +12,7 @@ use alloy_rlp::Encodable;
 use reth::{
     api::{FullNodeTypes, NodeTypes, PayloadAttributes, PayloadBuilderError, PayloadTypes, TxTy},
     chainspec::EthereumHardforks,
-    providers::StateProviderFactory,
+    providers::{StateProvider, StateProviderFactory},
     revm::{State, context::Block, database::StateProviderDatabase},
     transaction_pool::{PoolTransaction, TransactionPool},
 };
@@ -204,7 +204,8 @@ where
     let PayloadConfig { parent_header, attributes, payload_id, .. } = config;
 
     let state_provider = client.state_by_block_hash(parent_header.hash())?;
-    let state = StateProviderDatabase::new(&state_provider);
+    let evm_state_provider = (&state_provider).into_evm_state_provider();
+    let state = StateProviderDatabase::new(&evm_state_provider);
     let mut db =
         State::builder().with_database(cached_reads.as_db_mut(state)).with_bundle_update().build();
 

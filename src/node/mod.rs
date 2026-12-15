@@ -35,7 +35,7 @@ use reth_payload_primitives::{PayloadAttributesBuilder, PayloadTypes};
 use std::sync::Arc;
 
 /// Persist every canonical block to disk immediately rather than buffering.
-/// Upstream reth defaults to 7, but Berachain's faster block times benefit from
+/// Upstream reth defaults to a nonzero threshold, but Berachain's faster block times benefit from
 /// eager persistence to keep the in-memory block window minimal.
 const BERACHAIN_DEFAULT_PERSISTENCE_THRESHOLD: u64 = 0;
 
@@ -44,11 +44,25 @@ const BERACHAIN_DEFAULT_PERSISTENCE_THRESHOLD: u64 = 0;
 /// An explicit `--engine.memory-block-buffer-target` flag still overrides this.
 const BERACHAIN_DEFAULT_MEMORY_BLOCK_BUFFER_TARGET: u64 = 0;
 
+/// Keep state masking (partial persistence) off by default, preserving pre-v2.6.0 behavior after
+/// upstream raised `DEFAULT_NUM_STATE_MASKING_BLOCKS` from 0 to 30 (paradigmxyz/reth#27220).
+/// Upstream already disables masking while the persistence threshold is 0, but with the upstream
+/// default a raised `--engine.persistence-threshold` either enables masking or fails startup
+/// validation. An explicit `--engine.num-state-masking-blocks` flag still overrides this.
+const BERACHAIN_DEFAULT_NUM_STATE_MASKING_BLOCKS: u64 = 0;
+
+/// Keep the shared sender recovery cache off by default, preserving pre-v2.7.0 behavior after
+/// upstream enabled it by default (paradigmxyz/reth#27447). An explicit
+/// `--engine.sender-recovery-cache` flag still overrides this.
+const BERACHAIN_DEFAULT_SENDER_RECOVERY_CACHE_ENABLED: bool = false;
+
 /// Installs Berachain-tuned engine CLI defaults. Must be called before CLI parsing.
 pub fn init_engine_defaults() {
     DefaultEngineValues::default()
         .with_persistence_threshold(BERACHAIN_DEFAULT_PERSISTENCE_THRESHOLD)
         .with_memory_block_buffer_target(BERACHAIN_DEFAULT_MEMORY_BLOCK_BUFFER_TARGET)
+        .with_num_state_masking_blocks(BERACHAIN_DEFAULT_NUM_STATE_MASKING_BLOCKS)
+        .with_sender_recovery_cache_enabled(BERACHAIN_DEFAULT_SENDER_RECOVERY_CACHE_ENABLED)
         .try_init()
         .expect("engine defaults must initialize once");
 }
@@ -154,12 +168,18 @@ mod tests {
         let tree = parsed.args.tree_config();
         assert_eq!(tree.persistence_threshold(), 0);
         assert_eq!(tree.memory_block_buffer_target(), 0);
+        assert_eq!(parsed.args.num_state_masking_blocks, 0);
+        assert!(!parsed.args.sender_recovery_cache_enabled);
+        parsed.args.validate().expect("pinned defaults must pass validation");
 
         // A raised persistence threshold must not silently re-enable in-memory buffering
         // via upstream's `min(persistence_threshold, default)` fallback.
         let parsed = TestParser::parse_from(["bera-reth", "--engine.persistence-threshold", "7"]);
         assert_eq!(parsed.args.memory_block_buffer_target(), 0);
         assert_eq!(parsed.args.tree_config().memory_block_buffer_target(), 0);
+        // Nor may it enable state masking or trip upstream's masking window validation.
+        assert_eq!(parsed.args.num_state_masking_blocks(), 0);
+        parsed.args.validate().expect("raised persistence threshold must pass validation");
 
         // An explicit flag still wins over the pinned default.
         let parsed =

@@ -5,7 +5,7 @@
 # 
 # We'll use cargo-chef to speed up the build
 # 
-# MSRV 1.95 (reth v2.5.0); pinned so stale cached latest-rust-1 digests cannot silently drop below it
+# MSRV 1.95 (reth v2.8.1); pinned so stale cached latest-rust-1 digests cannot silently drop below it
 FROM lukemathwalker/cargo-chef:latest-rust-1.97 AS chef
 WORKDIR /app
 

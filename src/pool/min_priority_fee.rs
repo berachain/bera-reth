@@ -2,8 +2,8 @@
 //! type.
 //!
 //! reth's built-in `--txpool.minimum-priority-fee` has two gaps a spammer can exploit:
-//!   1. it only checks *dynamic-fee* transactions (`is_dynamic_fee()`), so legacy and EIP-2930
-//!      transactions bypass it entirely, and
+//!   1. before reth v2.8.0 it only checked *dynamic-fee* transactions (`is_dynamic_fee()`), so
+//!      legacy and EIP-2930 transactions bypassed it entirely, and
 //!   2. it compares the declared `max_priority_fee_per_gas` *cap*, not the tip actually paid, so a
 //!      transaction with `maxFeePerGas == baseFee` pays a zero effective tip while still passing
 //!      the cap check.
