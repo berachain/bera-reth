@@ -81,7 +81,7 @@ jobs:
             --trusted-peers "$TRUSTED_PEERS" \
             -vvv
       - name: Show storage settings
-        run: ./target/maxperf/bera-reth db --datadir ./tmp --chain ./eth-genesis.json settings || true
+        run: ./target/maxperf/bera-reth db --datadir ./tmp --chain ./eth-genesis.json settings get || true
       - name: Verify sync progress
         run: |
           # Start node with HTTP API enabled

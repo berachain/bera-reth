@@ -69,9 +69,10 @@ pub(crate) fn with_resolved_manifest_url(argv: Vec<OsString>) -> Vec<OsString> {
     }
 
     let url = manifest_url(chain);
+    let insert_at = argv.len() - download_args.len() +
+        download_args.iter().position(|a| a == "--").unwrap_or(download_args.len());
     let mut argv = argv;
-    argv.push("--manifest-url".into());
-    argv.push(url.into());
+    argv.splice(insert_at..insert_at, ["--manifest-url".into(), url.into()]);
     argv
 }
 
@@ -185,6 +186,17 @@ mod tests {
             "https://bera-snapshots.fsn1.your-objectstorage.com/v2/bepolia/reth/manifest.json"
         );
         assert_eq!(resolved[resolved.len() - 2], "--manifest-url");
+    }
+
+    #[test]
+    fn injects_manifest_url_before_option_terminator() {
+        let argv: Vec<OsString> =
+            ["bera-reth", "download", "--chain", "bepolia", "--"].map(Into::into).into();
+        let resolved = with_resolved_manifest_url(argv);
+        assert_eq!(resolved.len(), 7);
+        assert_eq!(resolved[4], "--manifest-url");
+        assert_eq!(resolved[5], manifest_url("bepolia").as_str());
+        assert_eq!(resolved[6], "--");
     }
 
     #[test]

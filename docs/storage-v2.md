@@ -198,7 +198,7 @@ How this applies to the two upgrade paths:
 
 ## Related tooling
 
-- `bera-reth db --datadir <dir> settings` — inspect the stored storage settings (layout
+- `bera-reth db --datadir <dir> settings get` — inspect the stored storage settings (layout
   version) of a datadir.
 - ERA history import (`--era.enable`) exists upstream but there are no published
   Berachain ERA files yet, so it is not usable on Berachain today.
