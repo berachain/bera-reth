@@ -51,12 +51,42 @@ pub struct BerachainEngineApiBuilder<EV> {
 pub const BERACHAIN_ADDITIONAL_CAPABILITIES: &[&str] =
     &["engine_newPayloadV4P11", "engine_forkchoiceUpdatedV3P11", "engine_getPayloadV4P11"];
 
-/// Capabilities inherited from upstream Reth that Berachain does not support.
+/// Upstream Reth capabilities that the Berachain engine API serves.
 ///
-/// Berachain serves the Osaka payload via `engine_getPayloadV4P11`, so the V5
-/// method is implemented but never advertised, and any direct call returns
+/// Upstream's list grows with every unreleased Ethereum fork, so it is filtered through this
+/// allowlist rather than advertised as is. `engine_getPayloadV5` is left out on purpose:
+/// Berachain serves the Osaka payload via `engine_getPayloadV4P11`, and a direct V5 call returns
 /// `UnsupportedFork`.
-pub const BERACHAIN_REMOVED_CAPABILITIES: &[&str] = &["engine_getPayloadV5"];
+pub const BERACHAIN_INHERITED_CAPABILITIES: &[&str] = &[
+    "engine_forkchoiceUpdatedV1",
+    "engine_forkchoiceUpdatedV2",
+    "engine_forkchoiceUpdatedV3",
+    "engine_getClientVersionV1",
+    "engine_getPayloadV1",
+    "engine_getPayloadV2",
+    "engine_getPayloadV3",
+    "engine_getPayloadV4",
+    "engine_newPayloadV1",
+    "engine_newPayloadV2",
+    "engine_newPayloadV3",
+    "engine_newPayloadV4",
+    "engine_getPayloadBodiesByHashV1",
+    "engine_getPayloadBodiesByRangeV1",
+    "engine_getBlobsV1",
+    "engine_getBlobsV2",
+];
+
+/// Filters upstream capabilities down to the methods this engine API registers and adds the
+/// Berachain-specific ones.
+fn advertised_capabilities(mut caps: Vec<String>) -> Vec<String> {
+    caps.retain(|c| BERACHAIN_INHERITED_CAPABILITIES.contains(&c.as_str()));
+    for &cap in BERACHAIN_ADDITIONAL_CAPABILITIES {
+        if !caps.iter().any(|c| c == cap) {
+            caps.push(cap.to_string());
+        }
+    }
+    caps
+}
 
 impl<N, EV> EngineApiBuilder<N> for BerachainEngineApiBuilder<EV>
 where
@@ -677,15 +707,7 @@ where
     }
 
     async fn exchange_capabilities(&self, _capabilities: Vec<String>) -> RpcResult<Vec<String>> {
-        let mut caps = self.inner.capabilities().list();
-        caps.retain(|c| !BERACHAIN_REMOVED_CAPABILITIES.contains(&c.as_str()));
-        for &cap in BERACHAIN_ADDITIONAL_CAPABILITIES {
-            let s = cap.to_string();
-            if !caps.contains(&s) {
-                caps.push(s);
-            }
-        }
-        Ok(caps)
+        Ok(advertised_capabilities(self.inner.capabilities().list()))
     }
 
     async fn get_blobs_v1(
@@ -713,5 +735,36 @@ where
 {
     fn into_rpc_module(self) -> RpcModule<()> {
         self.into_rpc().remove_context()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use reth_rpc_engine_api::capabilities::CAPABILITIES;
+
+    #[test]
+    fn advertises_only_served_methods() {
+        let advertised =
+            advertised_capabilities(CAPABILITIES.iter().map(|c| c.to_string()).collect());
+
+        for unsupported in [
+            "engine_forkchoiceUpdatedV4",
+            "engine_getPayloadV5",
+            "engine_getPayloadV6",
+            "engine_newPayloadV5",
+            "engine_newPayloadV6",
+            "engine_getBlobsV3",
+        ] {
+            assert!(!advertised.iter().any(|c| c == unsupported), "{unsupported} is advertised");
+        }
+        for cap in BERACHAIN_INHERITED_CAPABILITIES.iter().chain(BERACHAIN_ADDITIONAL_CAPABILITIES)
+        {
+            assert!(advertised.iter().any(|c| c == cap), "{cap} is not advertised");
+        }
+        assert_eq!(
+            advertised.len(),
+            BERACHAIN_INHERITED_CAPABILITIES.len() + BERACHAIN_ADDITIONAL_CAPABILITIES.len()
+        );
     }
 }
