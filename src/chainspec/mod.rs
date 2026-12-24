@@ -37,10 +37,10 @@ const DEFAULT_MIN_BASE_FEE_WEI: u64 = 0;
 const BERACHAIN_MAINNET: &str = "mainnet";
 const BERACHAIN_BEPOLIA: &str = "bepolia";
 const BERACHAIN_SUPPORTED_CHAINS: &[&str] = &[BERACHAIN_MAINNET, BERACHAIN_BEPOLIA];
-const MAINNET_ETH_GENESIS_JSON: &str =
-    include_str!(concat!(env!("OUT_DIR"), "/mainnet-eth-genesis.json"));
-const BEPOLIA_ETH_GENESIS_JSON: &str =
-    include_str!(concat!(env!("OUT_DIR"), "/bepolia-eth-genesis.json"));
+const MAINNET_ETH_GENESIS_JSON: &[u8] =
+    include_bytes!(concat!(env!("OUT_DIR"), "/mainnet-eth-genesis.json.zst"));
+const BEPOLIA_ETH_GENESIS_JSON: &[u8] =
+    include_bytes!(concat!(env!("OUT_DIR"), "/bepolia-eth-genesis.json.zst"));
 
 /// Berachain chain specification wrapping Reth's ChainSpec with Berachain hardforks
 #[derive(Debug, Clone, Into, PartialEq, Eq, Default)]
@@ -476,8 +476,12 @@ impl ChainSpecParser for BerachainChainSpecParser {
 
     fn parse(s: &str) -> eyre::Result<Arc<Self::ChainSpec>> {
         let genesis = match s {
-            BERACHAIN_MAINNET => serde_json::from_str(MAINNET_ETH_GENESIS_JSON)?,
-            BERACHAIN_BEPOLIA => serde_json::from_str(BEPOLIA_ETH_GENESIS_JSON)?,
+            BERACHAIN_MAINNET => {
+                serde_json::from_slice(&zstd::stream::decode_all(MAINNET_ETH_GENESIS_JSON)?)?
+            }
+            BERACHAIN_BEPOLIA => {
+                serde_json::from_slice(&zstd::stream::decode_all(BEPOLIA_ETH_GENESIS_JSON)?)?
+            }
             _ => parse_genesis(s)?,
         };
         Ok(Arc::new(genesis.into()))

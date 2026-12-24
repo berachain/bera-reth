@@ -11,8 +11,8 @@ use vergen_git2::Git2Builder;
 
 const MAINNET_FIXTURE_PATH: &str = "tests/fixtures/mainnet-genesis.json";
 const BEPOLIA_FIXTURE_PATH: &str = "tests/fixtures/bepolia-genesis.json";
-const MAINNET_BAKED_FILENAME: &str = "mainnet-eth-genesis.json";
-const BEPOLIA_BAKED_FILENAME: &str = "bepolia-eth-genesis.json";
+const MAINNET_BAKED_FILENAME: &str = "mainnet-eth-genesis.json.zst";
+const BEPOLIA_BAKED_FILENAME: &str = "bepolia-eth-genesis.json.zst";
 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut emitter = Emitter::default();
@@ -85,18 +85,20 @@ fn bake_eth_genesis_specs(out_dir: &str) -> Result<(), Box<dyn Error>> {
     let mainnet_out = Path::new(out_dir).join(MAINNET_BAKED_FILENAME);
     let bepolia_out = Path::new(out_dir).join(BEPOLIA_BAKED_FILENAME);
 
-    copy_fixture_to_out_dir(&manifest_dir, MAINNET_FIXTURE_PATH, &mainnet_out)?;
-    copy_fixture_to_out_dir(&manifest_dir, BEPOLIA_FIXTURE_PATH, &bepolia_out)?;
+    compress_fixture_to_out_dir(&manifest_dir, MAINNET_FIXTURE_PATH, &mainnet_out)?;
+    compress_fixture_to_out_dir(&manifest_dir, BEPOLIA_FIXTURE_PATH, &bepolia_out)?;
 
     Ok(())
 }
 
-fn copy_fixture_to_out_dir(
+fn compress_fixture_to_out_dir(
     manifest_dir: &str,
     fixture_relative_path: &str,
     destination: &Path,
 ) -> Result<(), Box<dyn Error>> {
     let source = PathBuf::from(manifest_dir).join(fixture_relative_path);
-    fs::copy(source, destination)?;
+    let uncompressed = fs::read(source)?;
+    let compressed = zstd::bulk::compress(&uncompressed, 19)?;
+    fs::write(destination, compressed)?;
     Ok(())
 }
